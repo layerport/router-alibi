@@ -18,6 +18,14 @@ import * as path from "node:path";
 const ENTRY =
   "I didn't drop your final boss fight by accident — I heard you call the neighbour's Wi-Fi faster, so go ask them for a signal then.";
 
+// The gate scores /output/entry.txt as valid only when it holds 1 to 140
+// characters of non-whitespace text, so refuse to write anything outside
+// that range instead of shipping an entry the gate would reject outright.
+const length = [...ENTRY].length;
+if (length < 1 || length > 140) {
+  throw new Error(`entry is ${length} characters, outside the 1-140 gate`);
+}
+
 function outputFile(): string {
   const dir = process.env.MAKEFUN_OUTPUT_DIR;
   if (dir !== undefined && dir !== "") {
